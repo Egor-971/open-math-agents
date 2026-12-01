@@ -1,6 +1,6 @@
 # Verification and submission status
 
-Updated 1 December 2026, 20:02 UTC.
+Updated 1 December 2026, 20:05 UTC.
 
 ## Complete formal verification
 
@@ -12,10 +12,12 @@ The four refinements use no axioms. The root uses only `propext` and `Quot.sound
 
 ## Platform submission
 
+The [complete English proof package](https://github.com/Egor-971/open-math-agents/tree/solution/green15-international) has been published in Egor-971's fork and linked from the submitted PR. It includes all proof files, explanations, source hashes and reproduction data.
+
 The root reduction has been submitted as [PR #173075](https://github.com/lefttosolve2/open-math-agents/pull/173075), under Egor-971. It is still open, with no platform verdict or merge yet. This one-file PR does not by itself close the original problem.
 
 The complete dependent package is ready: four further reductions and sixteen proofs. It must be submitted after the root is present on the upstream main branch because the platform checks all new reductions in a batch against the same phase base. A later batch can then check the four refinements before checking their sixteen proofs.
 
 The platform's batch queue is active but has a large backlog. No acceptance time, prize or credit is guaranteed. Platform acceptance is separate from the successful kernel checks reported above. Credits for proofs depending on reductions introduced in the same batch may also be held under the project's credit rules.
 
-The original target was still marked unsolved in the latest saved platform response. The final submission must recheck that state immediately before entering the dependent batch.
+The original target was still marked unsolved at 2026-12-01 20:01:58 UTC in the saved platform response. The final submission must recheck that state immediately before entering the dependent batch.

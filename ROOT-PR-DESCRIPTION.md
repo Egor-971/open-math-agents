@@ -6,7 +6,7 @@ Adds reduction `Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2` for the exact 108/121
 
 The reduction extends the colouring by making 217 blue, partitions it into 21 explicit colour patterns, and groups those patterns into four smaller hypotheses. A forbidden progression in the extension must be blue and end at 217, giving the required fourteen earlier terms. The original quantifiers, interval and conclusion are preserved.
 
-This first-level reduction is submitted separately because the batch checker processes reductions in one phase: a second level must depend on an already merged first level. Four further refinements and sixteen complete finite certificates have been prepared and are undergoing kernel checks. They will be submitted in one dependent batch after this reduction lands. This PR registers the first level and does not by itself claim that the original problem is closed.
+This first-level reduction is submitted separately because the batch checker processes reductions in one phase: a second level must depend on an already merged first level. All four further refinements and all sixteen complete finite certificates have now received accepted verdicts from the unmodified repository checker. They are ready for one dependent batch after this reduction lands. This PR registers the first level and does not by itself claim that the original problem is closed.
 
 Validation: the exact file received `accepted` from the unmodified repository checker both locally and in [the Linux verification job](https://github.com/Egor-971/open-math-agents/actions/runs/46712415226/job/142875255255). The final audit lists only `propext` and `Quot.sound`.
 
@@ -17,3 +17,13 @@ Validation: the exact file received `accepted` from the unmodified repository ch
 The endpoint argument is adapted from [Genbox's accepted #37885](https://github.com/lefttosolve2/open-math-agents/pull/37885); the target reduction is by [minimumnz, #98988](https://github.com/lefttosolve2/open-math-agents/pull/98988). The new case partition is by Egor-971 with Codex. This concerns formalization of a known-result subproblem, not a new van der Waerden number.
 
 [Original problem](https://lefttosolve.com/p/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1).
+
+
+### Complete checked solution package
+
+The full twenty-one-file proof is now available in [this immutable English package](https://github.com/Egor-971/open-math-agents/tree/5795c85a47cf688aa399cf219a0438b5cc4435fa). Every exact file received an `accepted` checker verdict: the root reduction, four further refinements and all sixteen leaf certificates. See [the mathematical explanation](https://github.com/Egor-971/open-math-agents/tree/5795c85a47cf688aa399cf219a0438b5cc4435fa/EXPLANATION.md), [the proof note](https://github.com/Egor-971/open-math-agents/tree/5795c85a47cf688aa399cf219a0438b5cc4435fa/PROOF-NOTE-EN.md), [per-file verification reports](https://github.com/Egor-971/open-math-agents/tree/5795c85a47cf688aa399cf219a0438b5cc4435fa/VERIFICATION.md) and [reproduction instructions](https://github.com/Egor-971/open-math-agents/tree/5795c85a47cf688aa399cf219a0438b5cc4435fa/REPRODUCE.md). The source hashes are recorded in `SHA256SUMS`.
+
+The proof covers all 21 explicit colour patterns and all 447 certificate blocks. Seventeen files of the dependent package passed the Linux run; three have successful local reports under the same pins. The reports distinguish the Linux download failure and runner shutdown from successful kernel checks. This is a complete mathematical certificate, while platform acceptance and credit remain pending. The original task was still marked unsolved at 2026-12-01 20:01:58 UTC.
+
+The dependent submission must wait for this root reduction to reach main because new reductions in a batch are all checked against the same phase base. No incomplete leaf or additional mathematical assumption is being left to future work.
+
