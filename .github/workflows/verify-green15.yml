@@ -1,0 +1,113 @@
+name: Verify Green15 four-part proof
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/green15-parts]
+    paths:
+      - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean
+      - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean
+      - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean
+      - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean
+      - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean
+      - .github/workflows/verify-green15.yml
+permissions:
+  contents: read
+concurrency:
+  group: verify-green15-parts
+  cancel-in-progress: false
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        file:
+          - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch pinned checker and exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/oma"
+          cd "$RUNNER_TEMP/oma"
+          git remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git sparse-checkout init --cone
+          git sparse-checkout set tools data reductions statements
+          git fetch -q --depth=1 --filter=blob:none origin ee80cf56f35e29184f64abf075477d36ae34e227
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p proofs reductions
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean
+          echo 'ab19438fd3ad68ab9a2f8124291808c517f614ea26a92b583d4a138c2f946fa0  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean
+          echo 'e5d86b96619fa7637ba0f5866f16f217e5e88d863c58058b4d6a121acb51dc76  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean
+          echo '761bf7d77a180047e208ec7a1c1440164b53ad3db9b93f08c6e2fe9279ec0962  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean
+          echo '49447a777522dfe99373324f27ee6d9a5f3d553aa9c2c2ad568ee2aeb689bfdf  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean
+          echo '21cd7f1800273d15ea71f3f510f05683600b0a7765ab011e69482185bb986612  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean' | sha256sum --check
+          echo "OMA_ROOT=$RUNNER_TEMP/oma" >> "$GITHUB_ENV"
+          echo "OMA_FC=$RUNNER_TEMP/formal-conjectures" >> "$GITHUB_ENV"
+      - name: Install checksum-verified Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Prepare pinned mathematical libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git fetch -q --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git checkout -q --detach FETCH_HEAD
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          df -h .
+      - name: Compile exact theorem and audit axioms
+        env:
+          OMA_FILE: ${{ matrix.file }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OMA_ROOT"
+          /usr/bin/time -p bash tools/check.sh \
+            "$OMA_FILE" \
+            "$RUNNER_TEMP/verdict-green15.json"
+      - name: Record verification result
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/verdict-green15.json" ]; then
+            cat "$RUNNER_TEMP/verdict-green15.json"
+            printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/verdict-green15.json" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No kernel verdict was produced; inspect setup steps.'
+          fi
