@@ -1,0 +1,21 @@
+# A certified finite-colouring proof of the Green15 108/121 endpoint case
+
+Submission owner: Egor-971, assisted by Codex.
+
+**Target.** `Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1`.
+
+Let r colour the integers 0,…,216 red or blue. Assume that 108 and 121 are red, that 109,…,120 are blue, and that there is neither a red three-term arithmetic progression nor a blue fifteen-term arithmetic progression, with positive common difference. We prove that some integer 1 ≤ d ≤ 15 has all fourteen points 217−14d,…,217−d blue.
+
+Extend r to c by colouring 217 blue. The central finite claim is that any such extension contains a red three-term or blue fifteen-term progression in 0,…,217. A red progression cannot contain the new blue point, so would contradict the original assumptions. A blue fifteen-term progression must contain 217, since otherwise it too would contradict the assumptions. Thus its last term is 217. If its start is a and its difference d, then a+14d=217, a≥0, d>0. Consequently d≤15 and its first fourteen terms give precisely the required conclusion. The Lean lemma `endpoint_blocked_blue` formalizes this argument with the original finite-index types.
+
+The central claim is established by an exhaustive finite certificate. A state records forced red points and possible red points. Choosing a red point removes all candidates that would complete a red three-term progression. Every fifteen-term progression needs a red point; an empty intersection with the candidate set is a contradiction, and a singleton intersection forces its unique point red. Otherwise both colours of a selected candidate are explored. The compatibility lemmas show that every admissible colouring survives all applicable reductions and belongs to one of the two branches. The proved soundness theorem `verifyWith_sound` turns successful certificate verification into the nonexistence of an admissible colouring.
+
+The untrusted search contains 933,746 binary splits and 933,747 terminal contradictions. A compact encoding records candidate ranks, and 447 independently certified subtrees are used as gates by the outer verifier. The C++ search, the encoders and the source generator are outside the trust boundary: the generated Lean values are checked by kernel reduction using `decide +kernel`, and the logical soundness argument is itself a Lean proof.
+
+To fit ordinary per-file verification resources, the top twenty branching nodes are represented by a mathematical case split with twenty-one leaves. Each leaf is an explicit conjunction of colour equalities. These are grouped into four families of 5, 5, 6 and 5 cases, with 117, 110, 106 and 114 certified gates respectively. The union of the families covers every colouring; no search-generated semantic fact is assumed by the coverage proof. Each family is refined into four smaller families. The sixteen leaf theorems contain their complete certificates; four axiom-free connecting reductions recover the four original family theorems. A final reduction proves that those four family theorems imply the exact original target. The largest leaf has 83,498 binary splits and no leaf uses more than 40 certified gates.
+
+Submission has two stages because the checker processes reductions in one phase: the root reduction is submitted first, then a single dependent batch contains four refinements and sixteen complete proofs after the root has merged. The original hypotheses and conclusion are unchanged. This is a formalization of a known-result subproblem, not a claim to a new van der Waerden number.
+
+The general state verifier and endpoint argument are adapted from @Genbox's merged [PR #37885](https://github.com/lefttosolve2/open-math-agents/pull/37885). The original target reduction is by @minimumnz, [PR #98988](https://github.com/lefttosolve2/open-math-agents/pull/98988). The new 108/121 search tree, certificate, rank encoding and four-family partition were prepared for Egor-971 with Codex. Source files are distributed under the repository's Apache-2.0 terms; LICENSE and NOTICE are included in the archive.
+
+The exact file hashes, pinned dependencies, actual kernel verdicts and submission status are recorded separately. No acceptance or credit claim is implied by this explanatory note.

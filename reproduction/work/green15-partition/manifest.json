@@ -1,0 +1,14 @@
+{
+  "files": {
+    "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean": "ab19438fd3ad68ab9a2f8124291808c517f614ea26a92b583d4a138c2f946fa0",
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.lean": "e5d86b96619fa7637ba0f5866f16f217e5e88d863c58058b4d6a121acb51dc76",
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.lean": "761bf7d77a180047e208ec7a1c1440164b53ad3db9b93f08c6e2fe9279ec0962",
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.lean": "49447a777522dfe99373324f27ee6d9a5f3d553aa9c2c2ad568ee2aeb689bfdf",
+    "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.lean": "21cd7f1800273d15ea71f3f510f05683600b0a7765ab011e69482185bb986612"
+  },
+  "checker": "ee80cf56f35e29184f64abf075477d36ae34e227",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "status": "full kernel checks pending"
+}

@@ -1,0 +1,24 @@
+{
+  "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean",
+  "type": "reduction",
+  "problem": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1",
+  "hypotheses": [
+    "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = true ∧ c 122 = false ∧ c 128 = false ∧ c 124 = false)) →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b",
+    "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = true ∧ c 122 = true)) →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b",
+    "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = false ∧ c 93 = false ∧ c 97 = false ∧ c 99 = true ∧ c 122 = true)) →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b",
+    "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = true ∧ c 122 = false ∧ c 128 = false ∧ c 124 = true) ∨\n    (c 91 = false ∧ c 93 = false ∧ c 97 = true ∧ c 122 = false ∧ c 128 = false ∧ c 124 = true)) →\n    ∃ (b : Bool) (a d : ℕ), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧\n      ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b"
+  ],
+  "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H1_R1",
+  "ok": true,
+  "kind": "known",
+  "polarity": "proof",
+  "theorem": "OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H1_R1.main",
+  "imports": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2",
+  "errors": [],
+  "target": "OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2.H1",
+  "prerequisite": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean",
+  "needsReduction": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMA_AUDIT_f5f8103f79311b29059bae3c3a99037c\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H1_R1.main' does not depend on any axioms"
+}

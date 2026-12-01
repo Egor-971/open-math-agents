@@ -1,0 +1,185 @@
+name: Verify Green15 smaller certificates
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/green15-small]
+permissions:
+  contents: read
+concurrency:
+  group: verify-green15-small
+  cancel-in-progress: false
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        file:
+          - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean
+          - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean
+          - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean
+          - reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean
+          - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch pinned checker and exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/oma"
+          cd "$RUNNER_TEMP/oma"
+          git remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git sparse-checkout init --cone
+          git sparse-checkout set tools data reductions statements
+          git fetch -q --depth=1 --filter=blob:none origin ee80cf56f35e29184f64abf075477d36ae34e227
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p proofs reductions
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean
+          echo 'ab19438fd3ad68ab9a2f8124291808c517f614ea26a92b583d4a138c2f946fa0  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean
+          echo 'ce4ab695353f0542cc4b90c6ba09573c1786c8269ea5fb255e0d7c99e243b83a  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean
+          echo '5c5d4b1642b15f454e167d107e8ac9d0ac7e8efff2cd927a0fafaf046cd34389  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean
+          echo '6fcb291d2e89f441edbfe4c5e1677a4065c035d33cb248c6db369e224d7e291e  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean
+          echo '0457d79ee8e1b44deee6fe6e4fef370e4c308bb267209d187b0b235880fad9c2  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean
+          echo '2d609009856ce0c3e61eeeacf0c07eaa909f8ae9be6c4da28d043257fdc8c244  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean
+          echo 'ff3388a809d28a2b2c8e722b7ed3ade2c929a570b52b7317aa4a6721591e91ed  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean
+          echo '31ae51e1695f61546053204974d0c0e8ba2cab1814282189704126a8a61fd950  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean
+          echo '7bdb9e538ee9e3aa87072f47e6f9356282b427ecb389abc014d5a21d4eb8b749  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean
+          echo '6a51ad80435ddf98efeddb5fe1e7f1ecfd602e2f09fcc890312699ceaf2012b2  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean
+          echo '7d38dcbd02202c91824db16f4c57535af475e12ccf6428fe9fd927bb4a3ea159  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean
+          echo '7f3922343bbd2ee1721263a4472e8a2a1cc9fafc19609e66f9fac93b430437ae  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean
+          echo 'c46c0aaee0b2a4a79b5a9e89abf7114050dc52417de8c54c1096a329a608e687  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean
+          echo 'ea6e3e4ab483914b3c7d721a94b23b7aad794a90ce1cf4f0b7664905d2e488bc  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean
+          echo 'd21ad64ef626d3084433e03cf8ea35c60c234b203c4e106026f6555f7645c84e  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean
+          echo '3e9c8fba3dc5d8e44d00d829c498b9e6c5b6c928747c77fac728f13c94b56b1a  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean" \
+            -o reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean
+          echo 'cf262c629910883e453e87dcc6b2cfaa830daf604de00ecf4478cce7bb7f7643  reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean
+          echo '4484f9b3a756410a9ccb586380b74f9a5ef3363eb4e2dd8673c7b087299b8ada  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean
+          echo '8ecd00b1d01cf5731debb8100befcee74d56ac1b0e52e5cc225b94f9c636ee5c  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean
+          echo '69455cfb0f8e6d23f8c4b77cb9aafb6099193a1ed9caee8a2a46b44965c0229c  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean' | sha256sum --check
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean
+          echo 'fc866339464840b0fc9eff773ee828001f5b59b6a804355bfa26411e1ebd81c3  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean' | sha256sum --check
+          echo "OMA_ROOT=$RUNNER_TEMP/oma" >> "$GITHUB_ENV"
+          echo "OMA_FC=$RUNNER_TEMP/formal-conjectures" >> "$GITHUB_ENV"
+      - name: Install checksum-verified Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Prepare pinned mathematical libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git fetch -q --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git checkout -q --detach FETCH_HEAD
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          df -h .
+      - name: Compile exact theorem and audit axioms
+        env:
+          OMA_FILE: ${{ matrix.file }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OMA_ROOT"
+          /usr/bin/time -p bash tools/check.sh \
+            "$OMA_FILE" \
+            "$RUNNER_TEMP/verdict-green15.json"
+      - name: Record verification result
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/verdict-green15.json" ]; then
+            cat "$RUNNER_TEMP/verdict-green15.json"
+            printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/verdict-green15.json" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No kernel verdict was produced; inspect setup steps.'
+          fi

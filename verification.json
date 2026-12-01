@@ -1,0 +1,219 @@
+{
+  "checked_package_at": "2026-12-01T20:01:55.626120+00:00",
+  "checker": "ee80cf56f35e29184f64abf075477d36ae34e227",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": [
+    {
+      "key": "root",
+      "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.lean",
+      "sha256": "ab19438fd3ad68ab9a2f8124291808c517f614ea26a92b583d4a138c2f946fa0",
+      "environment": "macOS",
+      "report": "verification/root.json",
+      "evidence_url": null,
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_f8bfcfab4b80280138c12254493a7149\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2.main' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "key": "r1",
+      "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean",
+      "sha256": "ce4ab695353f0542cc4b90c6ba09573c1786c8269ea5fb255e0d7c99e243b83a",
+      "environment": "Linux",
+      "report": "verification/r1.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_f5f8103f79311b29059bae3c3a99037c\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H1_R1.main' does not depend on any axioms"
+    },
+    {
+      "key": "h1_1",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean",
+      "sha256": "5c5d4b1642b15f454e167d107e8ac9d0ac7e8efff2cd927a0fafaf046cd34389",
+      "environment": "Linux",
+      "report": "verification/h1_1.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_ff90206d7823fa56e6ea2139b4b82be1\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h1_2",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean",
+      "sha256": "6fcb291d2e89f441edbfe4c5e1677a4065c035d33cb248c6db369e224d7e291e",
+      "environment": "Linux",
+      "report": "verification/h1_2.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_c2b84d6853d0c6d480b02651477bd32b\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h1_3",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean",
+      "sha256": "0457d79ee8e1b44deee6fe6e4fef370e4c308bb267209d187b0b235880fad9c2",
+      "environment": "Linux",
+      "report": "verification/h1_3.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_08d63a7a09304c76f5110cf3dcf94b11\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h1_4",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean",
+      "sha256": "2d609009856ce0c3e61eeeacf0c07eaa909f8ae9be6c4da28d043257fdc8c244",
+      "environment": "Linux",
+      "report": "verification/h1_4.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_4c69308c30bff75274b9762bdc09af52\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "r2",
+      "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean",
+      "sha256": "ff3388a809d28a2b2c8e722b7ed3ade2c929a570b52b7317aa4a6721591e91ed",
+      "environment": "Linux",
+      "report": "verification/r2.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_47741dba0453989bd2ec7a42304ff75f\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H2_R1.main' does not depend on any axioms"
+    },
+    {
+      "key": "h2_1",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean",
+      "sha256": "31ae51e1695f61546053204974d0c0e8ba2cab1814282189704126a8a61fd950",
+      "environment": "macOS",
+      "report": "verification/h2_1.json",
+      "evidence_url": null,
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_2abe81a1454c28d086ba833869370e07\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h2_2",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean",
+      "sha256": "7bdb9e538ee9e3aa87072f47e6f9356282b427ecb389abc014d5a21d4eb8b749",
+      "environment": "macOS",
+      "report": "verification/h2_2.json",
+      "evidence_url": null,
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_bdc8a38534d630ea3e92f737b0bfc438\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h2_3",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean",
+      "sha256": "6a51ad80435ddf98efeddb5fe1e7f1ecfd602e2f09fcc890312699ceaf2012b2",
+      "environment": "Linux",
+      "report": "verification/h2_3.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_8ae3cb27dc4d03fa55281aa90658d557\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h2_4",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean",
+      "sha256": "7d38dcbd02202c91824db16f4c57535af475e12ccf6428fe9fd927bb4a3ea159",
+      "environment": "Linux",
+      "report": "verification/h2_4.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_8af58cea6ec97d40f7d1f8bb9e6d8e14\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "r3",
+      "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean",
+      "sha256": "7f3922343bbd2ee1721263a4472e8a2a1cc9fafc19609e66f9fac93b430437ae",
+      "environment": "Linux",
+      "report": "verification/r3.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_b5e6d0b73d6dbb5e8b4f559ad9f6bab3\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H3_R1.main' does not depend on any axioms"
+    },
+    {
+      "key": "h3_1",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean",
+      "sha256": "c46c0aaee0b2a4a79b5a9e89abf7114050dc52417de8c54c1096a329a608e687",
+      "environment": "macOS",
+      "report": "verification/h3_1.json",
+      "evidence_url": null,
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_47a8ef0e35b3a7399e51f2d8680220e6\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h3_2",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean",
+      "sha256": "ea6e3e4ab483914b3c7d721a94b23b7aad794a90ce1cf4f0b7664905d2e488bc",
+      "environment": "Linux",
+      "report": "verification/h3_2.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_4540a29d2c9b875f20f23bb0a9201ccb\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h3_3",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean",
+      "sha256": "d21ad64ef626d3084433e03cf8ea35c60c234b203c4e106026f6555f7645c84e",
+      "environment": "Linux",
+      "report": "verification/h3_3.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_bbfaf8bc016b5d959efff761fc1142c9\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h3_4",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean",
+      "sha256": "3e9c8fba3dc5d8e44d00d829c498b9e6c5b6c928747c77fac728f13c94b56b1a",
+      "environment": "Linux",
+      "report": "verification/h3_4.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_22c724ea704304d03fb6cecc69cd1592\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "r4",
+      "file": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean",
+      "sha256": "cf262c629910883e453e87dcc6b2cfaa830daf604de00ecf4478cce7bb7f7643",
+      "environment": "Linux",
+      "report": "verification/r4.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_c3bc478624292d90151c46c5879c5c4e\n'OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H4_R1_H1_R2_H4_R1.main' does not depend on any axioms"
+    },
+    {
+      "key": "h4_1",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean",
+      "sha256": "4484f9b3a756410a9ccb586380b74f9a5ef3363eb4e2dd8673c7b087299b8ada",
+      "environment": "Linux",
+      "report": "verification/h4_1.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_de70afbc735ab519dc6dd762bc8c55e6\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h4_2",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean",
+      "sha256": "8ecd00b1d01cf5731debb8100befcee74d56ac1b0e52e5cc225b94f9c636ee5c",
+      "environment": "Linux",
+      "report": "verification/h4_2.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_f82d137e877f45caa7c95345f6be2f18\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h4_3",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean",
+      "sha256": "69455cfb0f8e6d23f8c4b77cb9aafb6099193a1ed9caee8a2a46b44965c0229c",
+      "environment": "Linux",
+      "report": "verification/h4_3.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_26a71c89983356a627246bafab2d6515\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "key": "h4_4",
+      "file": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean",
+      "sha256": "fc866339464840b0fc9eff773ee828001f5b59b6a804355bfa26411e1ebd81c3",
+      "environment": "Linux",
+      "report": "verification/h4_4.json",
+      "evidence_url": "https://github.com/Egor-971/open-math-agents/actions/runs/46726492051",
+      "verdict": "accepted",
+      "audit": "OMA_AUDIT_0d55fe38f61a1318160512244b7f89b5\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
