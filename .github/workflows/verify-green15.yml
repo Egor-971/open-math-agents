@@ -1,0 +1,81 @@
+name: Verify Green15 candidate
+on:
+  push:
+    branches: [verify/green15-linux]
+    paths:
+      - proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean
+      - .github/workflows/verify-green15.yml
+permissions:
+  contents: read
+concurrency:
+  group: verify-green15-linux
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch pinned checker and exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/oma"
+          cd "$RUNNER_TEMP/oma"
+          git remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git sparse-checkout init --cone
+          git sparse-checkout set tools data reductions statements
+          git fetch -q --depth=1 --filter=blob:none origin 2e5cf9f69558368a905ac26254837dd5aec2f6d3
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p proofs
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 120 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean" \
+            -o proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean
+          echo '6c7b1bf649b7e2699a54a74de9672e854cfe710ab6e6daa05d32adda6bfa8e26  proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean' | sha256sum --check
+          python3 tools/lint.py proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean data/catalog.json
+          echo "OMA_ROOT=$RUNNER_TEMP/oma" >> "$GITHUB_ENV"
+          echo "OMA_FC=$RUNNER_TEMP/formal-conjectures" >> "$GITHUB_ENV"
+      - name: Install checksum-verified Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 --retry-delay 4 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Prepare pinned mathematical libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git fetch -q --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git checkout -q --detach FETCH_HEAD
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          df -h .
+      - name: Compile exact theorem and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OMA_ROOT"
+          /usr/bin/time -p bash tools/check.sh \
+            proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.lean \
+            "$RUNNER_TEMP/verdict-green15.json"
+      - name: Record verification result
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/verdict-green15.json" ]; then
+            cat "$RUNNER_TEMP/verdict-green15.json"
+            printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/verdict-green15.json" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No kernel verdict was produced; inspect setup steps.'
+          fi
