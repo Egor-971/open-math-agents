@@ -1,5 +1,6 @@
 name: Verify Green15 candidate
 on:
+  workflow_dispatch:
   push:
     branches: [verify/green15-linux]
     paths:
