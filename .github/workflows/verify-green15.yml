@@ -1,6 +1,8 @@
 name: Verify Green15 smaller certificates
 on:
   workflow_dispatch:
+  push:
+    branches: [verify/green15-small]
 permissions:
   contents: read
 concurrency:
