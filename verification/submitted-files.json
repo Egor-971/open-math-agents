@@ -1,0 +1,148 @@
+{
+  "checked_at_utc": "2026-12-02T06:03:34.976851+00:00",
+  "pr": 180585,
+  "head": "a3cce42bc51f63d54716b1d818d9a6f490eafd58",
+  "all_twenty_files_match": true,
+  "files": [
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H1.lean",
+      "status": "added",
+      "sha": "a3a67f1ad86b983b74a370263d5ea988c8fc365c",
+      "additions": 730,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H2.lean",
+      "status": "added",
+      "sha": "9fabe8fd443d41cd24bc29645f648c6d610c38bf",
+      "additions": 704,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H3.lean",
+      "status": "added",
+      "sha": "9fac57be74152c32833040159f0212beb5c34ec1",
+      "additions": 687,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.H4.lean",
+      "status": "added",
+      "sha": "72905ca9704bb76952528a20dff7815e948f33a6",
+      "additions": 651,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H1.lean",
+      "status": "added",
+      "sha": "4213677506712093aa2eea7a424255fc6152b888",
+      "additions": 727,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H2.lean",
+      "status": "added",
+      "sha": "12338c73ca780cc4237e9621b2d4ab8150abd63e",
+      "additions": 696,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H3.lean",
+      "status": "added",
+      "sha": "f0e3cde93cd9f81de628f45ef7035d3f36574550",
+      "additions": 662,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.H4.lean",
+      "status": "added",
+      "sha": "c019ca1484f646c88699d7904aac31fc334f8206",
+      "additions": 674,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H1.lean",
+      "status": "added",
+      "sha": "6ca5d70dbfa774d5310d88d0276ac09d58e6ec8f",
+      "additions": 705,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H2.lean",
+      "status": "added",
+      "sha": "38755db8487ba7f02675f00e3c10dc879bd0e4f3",
+      "additions": 708,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H3.lean",
+      "status": "added",
+      "sha": "52243bd389e4dd989d18a9fc9ac0ddcbcb5f6efd",
+      "additions": 679,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.H4.lean",
+      "status": "added",
+      "sha": "137d3b316e83bd98940660921f5daf55888db76f",
+      "additions": 666,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H1.lean",
+      "status": "added",
+      "sha": "d27422e787f6e569e55b2955f3dc37fdab8c693c",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H2.lean",
+      "status": "added",
+      "sha": "4b0c35efaebffb92faa396f0e41ea1e042d33942",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H3.lean",
+      "status": "added",
+      "sha": "d45defb012a422f06459fcd76a8a626cbb62d513",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.H4.lean",
+      "status": "added",
+      "sha": "cd594298878827657a20522f0b5a5589325f0563",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1.R1.lean",
+      "status": "added",
+      "sha": "e513f8a029db023594f4538acac012b0b8cc32e9",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2.R1.lean",
+      "status": "added",
+      "sha": "3a3c1a13b33a7f6c777e0d97fd703266d5e8f921",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3.R1.lean",
+      "status": "added",
+      "sha": "dbea27e502a5cda94e4f1e5771de8cf3dd6a3099",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "filename": "reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4.R1.lean",
+      "status": "added",
+      "sha": "93de902630178e5f7e2e29efdf977ca92957fe83",
+      "additions": 0,
+      "deletions": 0
+    }
+  ]
+}

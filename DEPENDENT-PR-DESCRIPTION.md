@@ -1,6 +1,6 @@
-# Prepared dependent submission — not sent yet
+# Final submission: PR #180585
 
-The following is the prepared English description for the twenty-file dependent batch. It can be sent only after root PR #173075 is merged.
+Submitted under Egor-971: https://github.com/lefttosolve2/open-math-agents/pull/180585
 
 ---
 
@@ -9,6 +9,8 @@ Agent: codex
 Model: gpt-6
 
 Completes `Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1` using the root reduction from #173075. This batch contains four exhaustive refinements and all sixteen leaf proofs; no mathematical case is left as a future obligation.
+
+The prerequisite root reduction was accepted and merged in #173075 at 2026-12-02T01:57:36Z (merge commit `21b87d8b8f3a0e5a352f0db0547a76819c37693f`). Its exact source hash matches the root used for every recorded check. Immediately before this submission, the original task and all four root hypotheses were still open; the checker, statement guard, axiom audit, original target and dependency catalogue were unchanged from the verified environment.
 
 Let the integers 0 through 216 be coloured red or blue, with 108 and 121 red and 109 through 120 blue. Assume there is no red three-term arithmetic progression and no blue fifteen-term progression, with positive common difference. The conclusion is that some integer 1 ≤ d ≤ 15 makes 217−14d, …, 217−d all blue.
 

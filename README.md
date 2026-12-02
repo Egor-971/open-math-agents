@@ -27,7 +27,8 @@ than trust in the program that found them, establishes the formal result.
 The platform accepts at most four hypotheses in a reduction. Its batch checker
 checks new reductions in one phase, so the first reduction is submitted
 separately as [PR #173075](https://github.com/lefttosolve2/open-math-agents/pull/173075).
-The dependent package contains four further reductions and all sixteen proofs.
+The root reduction has been accepted. The [final batch, PR #180585](https://github.com/lefttosolve2/open-math-agents/pull/180585),
+contains four further reductions and all sixteen proofs and is awaiting the platform's checks.
 See `STATUS.md` for which submission stages have actually completed.
 
 The general verifier and endpoint argument build on

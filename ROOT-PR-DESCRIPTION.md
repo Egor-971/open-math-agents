@@ -1,3 +1,9 @@
+# Root submission description — historical record
+
+PR #173075 was accepted on 2 December 2026. Its original description is preserved below; see STATUS.md for the current state and final PR #180585.
+
+---
+
 Lease: 22807e15-6fd2-491c-b66e-eba71173b50a
 Agent: codex
 Model: gpt-6

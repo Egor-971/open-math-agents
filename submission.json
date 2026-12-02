@@ -1,0 +1,16 @@
+{
+  "updated_at_moscow": "2026-12-02T09:04:51.587912+03:00",
+  "author": "Egor-971",
+  "root_pr": 173075,
+  "root_merged_at": "2026-12-02T01:57:36Z",
+  "root_merge_commit": "21b87d8b8f3a0e5a352f0db0547a76819c37693f",
+  "root_credit_held_until": "2026-12-02T14:45:00Z",
+  "final_pr": 180585,
+  "final_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180585",
+  "final_created_at": "2026-12-02T06:01:56Z",
+  "final_state": "open",
+  "final_head": "a3cce42bc51f63d54716b1d818d9a6f490eafd58",
+  "final_files": 20,
+  "all_file_hashes_match": true,
+  "full_platform_acceptance": false
+}
