@@ -1,28 +1,29 @@
 # Verification and submission status
 
-Updated 2 December 2026, 09:04 Moscow time (UTC+3).
+Updated 07 December 2026, 16:25 Moscow time (UTC+3).
 
-## Platform submissions
+## Platform result
 
-**The root reduction has been accepted and merged. The complete remaining proof has been submitted under Egor-971.**
+**The five connecting reductions are accepted. None of the sixteen leaf proofs was accepted in the original batch; the original task is not yet solved on Left to Solve.**
 
-| Stage | Submission | Recorded status |
-|---|---|---|
-| Root reduction: one file | [PR #173075](https://github.com/lefttosolve2/open-math-agents/pull/173075) | Accepted and merged on 2 December 2026 at 04:57 Moscow time (01:57 UTC) |
-| Four refinements and sixteen complete leaf proofs | [PR #180585](https://github.com/lefttosolve2/open-math-agents/pull/180585) | Submitted on 2 December 2026 at 09:01 Moscow time; open and awaiting the platform's checks |
+The root reduction was accepted in [PR #173075](https://github.com/lefttosolve2/open-math-agents/pull/173075) on 2 December 2026. On 7 December 2026 at 14:44 Moscow time (11:44 UTC), [PR #180585](https://github.com/lefttosolve2/open-math-agents/pull/180585) was marked merged, but the [bot's per-file report](https://github.com/lefttosolve2/open-math-agents/pull/180585#issuecomment-7480967712) explicitly records **4 of 20 files merged and 16 not merged**. The four accepted files are the refinements, committed in `e93be69099de43a2245d2b84003216d628a73ccb`. A merged batch does not mean every file in it was accepted.
 
-The platform bot confirmed that the root file passed its kernel check and was merged in commit `21b87d8b8f3a0e5a352f0db0547a76819c37693f`. Its credit is held until 2 December 2026 at 17:45 Moscow time (14:45 UTC), according to [the bot's report](https://github.com/lefttosolve2/open-math-agents/pull/173075#issuecomment-7332313998). That credit date applies to the first submission; it is not an acceptance date for the final batch.
+The sixteen leaf certificates exceeded the runner's time limits or exhausted the shared budget for retrying them alone. Before the final report, the [maintainer temporarily held the batch](https://github.com/lefttosolve2/open-math-agents/pull/180585#issuecomment-7465503966) because long serial retries blocked the checking queue. The report permits files not merged there to be submitted again individually or in smaller batches. It gives no accepted verdict for any of the sixteen leaves.
 
-The final PR adds exactly twenty Lean files, with no deletions or unrelated changes. Every file's Git object hash matches the checked source. Its head commit is `a3cce42bc51f63d54716b1d818d9a6f490eafd58`, based on upstream commit `14ff02f33121f15e8aafed20393fd7e27a7ca088`. The prerequisite root file was present on main and matched its checked SHA-256. Before submission, the original task and all four root hypotheses were still marked unsolved; the checker, statement guard, axiom audit, original target and dependency catalogue were unchanged from the verified environment.
+At this status check, [the original task](https://lefttosolve.com/p/Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1) still returned `solved: false`, and [Egor-971's profile](https://lefttosolve.com/a/Egor-971) showed zero checked proofs and zero open problems solved. The accepted reductions appear as split contributions. No full-solution credit is claimed.
 
-**Full platform acceptance and final credit are still pending.** No outstanding proof file remains to be submitted, but the platform must check and accept the final batch. Credit for results depending on newly accepted reductions may be held under the project's 48-hour rule. No exact acceptance time or prize is guaranteed.
+## Individual retries
 
-## Complete formal verification
+All sixteen remaining files have now been submitted as separate one-file requests under Egor-971. [The retry index](RETRIES.md) lists every request and its exact source hash. Each actual PR contains exactly its intended leaf file, byte-for-byte identical to the previously checked certificate. Accepted reductions are not included again. All five prerequisites were present on main and matched their checked sources; the original task and every leaf were still open at preflight.
 
-All twenty-one exact Lean files received an `accepted` verdict from the unmodified repository checker before submission. The proof covers all sixteen leaf certificates, four exhaustive refinements and the root reduction. See [the per-file evidence](VERIFICATION.md), `verification.json` and `SHA256SUMS`.
+The static gate from upstream commit `818a5855dd5c3ff010849f0fc431e9fae5a482c8` accepted all sixteen sources. Changes to the checker diagnostics and stricter JSON/root-namespace axiom audit were reviewed. The formal-conjectures pin and the exact theorem/prerequisite sources are unchanged. These are fresh static checks, not new kernel-checking reports.
 
-The root passed locally and on Linux, and has now also passed the upstream project's official check. Seventeen files in the dependent package passed in [the Linux verification run](https://github.com/Egor-971/open-math-agents/actions/runs/46726492051). The other three have successful local reports under the same pins. H3.R1.H1's Linux attempt failed while downloading Lean; H2.R1.H1's runner shut down with exit 143; H2.R1.H2 passed locally while its Linux attempt was pending. Cancellation of redundant remaining cloud attempts was requested after every file had a successful checker report. The whole personal Linux workflow is not claimed to be green.
+**The individual requests still require upstream checking and acceptance.** No acceptance time, full-solution credit or prize is guaranteed. If a standalone check still times out, further investigation or a smaller certificate partition will be necessary; creating another identical batch is not evidence that the resource issue has been resolved.
 
-The four refinements use no axioms. The root uses only `propext` and `Quot.sound`; the sixteen leaves use only `propext`, `Classical.choice` and `Quot.sound`. The submitted proof source contains no `sorry`, `admit`, `native_decide` or additional axiom. Every source file was regenerated byte for byte from the saved data.
+## Existing formal verification
 
-The [complete English proof package](https://github.com/Egor-971/open-math-agents/tree/solution/green15-international) contains the proof, explanation, source hashes and reproduction instructions. Both submissions link to this package.
+All twenty-one exact Lean files received an `accepted` verdict from the unmodified repository checker before the original submission. See [the per-file evidence](VERIFICATION.md), `verification.json` and `SHA256SUMS`. These source-specific local/personal Linux reports remain valid records, but they are distinct from upstream acceptance under the platform's resource limits.
+
+The root passed locally and on Linux. Seventeen files of the twenty-file dependent package passed in [the personal Linux run](https://github.com/Egor-971/open-math-agents/actions/runs/46726492051); three have successful local reports under the same pins. The download failure, runner shutdown and cancellation of redundant personal verification attempts are documented separately and are not counted as successful Linux checks.
+
+The four refinements use no axioms; the root uses only `propext` and `Quot.sound`; the sixteen leaves use only `propext`, `Classical.choice` and `Quot.sound`. The proof sources contain no `sorry`, `admit`, `native_decide` or additional axiom. The mathematical explanation, complete certificates and reproduction data remain preserved in this package.

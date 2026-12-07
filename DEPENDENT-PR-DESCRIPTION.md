@@ -1,6 +1,8 @@
-# Final submission: PR #180585
+# Historical dependent-batch description: PR #180585
 
 Submitted under Egor-971: https://github.com/lefttosolve2/open-math-agents/pull/180585
+
+On 7 December 2026 this batch merged only its four refinements; its sixteen leaf proofs were not merged. The original submitted description is preserved below. See STATUS.md for the actual result and RETRIES.md for the individual resubmissions.
 
 ---
 
